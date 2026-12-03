@@ -52,12 +52,16 @@ if (-not $ffmpegSource -or -not $ffprobeSource) {
 }
 Copy-Item -Force $ffmpegSource.FullName $ffmpeg
 Copy-Item -Force $ffprobeSource.FullName $ffprobe
-& $ffmpeg -version | Select-Object -First 1
-& $ffprobe -version | Select-Object -First 1
-if ($LASTEXITCODE -ne 0) {
+& $ffmpeg -version *> $null
+$ffmpegOk = $LASTEXITCODE -eq 0
+& $ffprobe -version *> $null
+$ffprobeOk = $LASTEXITCODE -eq 0
+if (-not $ffmpegOk -or -not $ffprobeOk) {
   Write-Host "ERROR: The downloaded FFmpeg cannot run on this computer."
   exit 1
 }
+Write-Host (& $ffmpeg -version | Select-Object -First 1)
+Write-Host (& $ffprobe -version | Select-Object -First 1)
 
 Remove-Item -Recurse -Force $extract -ErrorAction SilentlyContinue
 Remove-Item -Force $zip -ErrorAction SilentlyContinue
