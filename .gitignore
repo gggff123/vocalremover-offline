@@ -1,0 +1,30 @@
+# Local runtime and generated data
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# FFmpeg and other downloaded binaries
+bin/*.exe
+bin/ffmpeg
+bin/ffprobe
+
+# Local model checkpoints (download/import explicitly from Model Manager)
+models/demucs/
+models/installed.json
+models/.staging/
+
+# Local library, settings, temporary work and outputs
+data/*
+!data/.gitkeep
+temp/
+output/
+logs/
+
+# Development/installer scratch files
+*.log
+*.zip
+smoke_*.py
+.pytest_tmp/

@@ -1,0 +1,54 @@
+[project]
+name = "vocalremover-offline"
+version = "1.0.0"
+description = "Free, offline, CPU-friendly audio separation and editing studio for Windows."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "VocalRemover Offline contributors" }]
+keywords = ["audio", "demucs", "vocal-remover", "offline", "flask", "dsp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Win32 (MS Windows)",
+  "Framework :: Flask",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+  "Flask==3.1.0",
+  "waitress==3.0.2",
+  "numpy==1.26.4",
+  "scipy==1.14.1",
+  "soundfile==0.12.1",
+  "librosa==0.10.2.post1",
+  "torch==2.5.1",
+  "torchaudio==2.5.1",
+  "demucs==4.0.1",
+  "requests==2.32.3",
+  "tqdm==4.67.1",
+]
+
+[dependency-groups]
+dev = ["pytest==8.3.4"]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+  "ignore::DeprecationWarning:librosa.*",
+  "ignore::FutureWarning:librosa.*",
+]

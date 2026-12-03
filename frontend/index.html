@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="VocalRemover Offline — free, private, CPU-powered vocal removal, stem splitting and audio editing. Everything runs on your computer.">
+  <title>VocalRemover Offline</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#page">Skip to main content</a>
+  <div class="app-shell" id="app-shell">
+    <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#/" aria-label="VocalRemover Offline home">
+        <img src="/assets/logo.svg" alt="" class="brand-mark" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">VocalRemover</span>
+          <span class="brand-sub">OFFLINE STUDIO</span>
+        </span>
+      </a>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot">
+        <div class="privacy-chip" title="No audio ever leaves this computer">
+          <i data-lucide="shield-check"></i>
+          <div>
+            <strong>100% local</strong>
+            <span>Your audio stays here</span>
+          </div>
+        </div>
+        <div class="sidebar-status" id="sidebar-status">
+          <span class="status-dot"></span>
+          <span>Checking system…</span>
+        </div>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="topbar-title">
+          <div class="eyebrow" id="page-eyebrow">WORKSPACE</div>
+          <h1 id="page-title">Home</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="pill pill-status" id="ai-pill" title="AI model status">
+            <span class="status-dot"></span>
+            <span id="ai-pill-text">Checking AI…</span>
+          </div>
+          <button class="icon-btn" id="help-btn" aria-label="About and help" title="About and help">
+            <i data-lucide="circle-help"></i>
+          </button>
+          <a class="icon-btn" href="#/settings" aria-label="Settings" title="Settings">
+            <i data-lucide="settings-2"></i>
+          </a>
+        </div>
+      </header>
+      <main class="page" id="page" tabindex="-1">
+        <div class="page-loading">
+          <div class="spinner"></div>
+          <p>Loading workspace…</p>
+        </div>
+      </main>
+      <footer class="app-foot">
+        <span>VocalRemover Offline <span class="muted">v1.0</span></span>
+        <span class="dot-sep"></span>
+        <span class="muted">No cloud · No account · No tracking</span>
+        <span class="grow"></span>
+        <span id="foot-status" class="muted">Local server ready</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-root"></div>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/vendor/wavesurfer/wavesurfer.min.js"></script>
+  <script src="/vendor/wavesurfer/regions.min.js"></script>
+  <script src="/vendor/wavesurfer/timeline.min.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

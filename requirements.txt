@@ -1,0 +1,21 @@
+# VocalRemover Offline - runtime dependencies
+# Python 3.11 or 3.12 (64-bit) is recommended.
+
+# Web application
+Flask==3.1.0
+waitress==3.0.2
+
+# Audio + DSP
+numpy==1.26.4
+scipy==1.14.1
+soundfile==0.12.1
+librosa==0.10.2.post1
+
+# Machine learning (CPU build; install.bat installs the CPU wheels first)
+torch==2.5.1
+torchaudio==2.5.1
+demucs==4.0.1
+
+# Model downloads / progress
+requests==2.32.3
+tqdm==4.67.1
